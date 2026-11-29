@@ -414,6 +414,203 @@ if (hero && canvas && canvas.getContext) {
   setRunning();
 }
 
+/* ---------- Backdrop: floating geometric shapes ----------
+   Thin, faint outlines that drift and turn slowly. Each sits at its own
+   depth, so nearer ones move more as you scroll, and they ease away from
+   the cursor. Paused in background tabs; drawn once, still, under Reduce
+   Motion; hidden under Increase Contrast (CSS). */
+
+const shapesCanvas = document.querySelector('.shapes');
+
+if (shapesCanvas && shapesCanvas.getContext) {
+  const sctx = shapesCanvas.getContext('2d');
+  const KINDS = ['ring', 'triangle', 'square', 'hexagon', 'plus', 'ring', 'triangle', 'dots'];
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  let vw = 0, vh = 0, sdpr = 1;
+  let shapes = [];
+  let palette = {};
+  let mouse = null;
+  let sRunning = false;
+  let sLast = 0;
+
+  function readPalette() {
+    const cs = getComputedStyle(document.documentElement);
+    const hexToRgb = (hex) => {
+      const n = parseInt(hex.trim().slice(1), 16);
+      return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
+    };
+    palette = {
+      label: hexToRgb(cs.getPropertyValue('--label') || '#1D1D1F'),
+      accent: hexToRgb(cs.getPropertyValue('--accent') || '#5B4FE0'),
+      alpha: parseFloat(cs.getPropertyValue('--shape-alpha')) || 0.11,
+      accentAlpha: parseFloat(cs.getPropertyValue('--shape-accent-alpha')) || 0.18,
+    };
+  }
+
+  function makeShape(spreadY = true) {
+    const depth = rand(0.25, 1);                 // 1 = nearest
+    return {
+      kind: KINDS[Math.floor(Math.random() * KINDS.length)],
+      x: rand(0, vw),
+      y: spreadY ? rand(0, vh) : vh + 80,
+      size: rand(14, 30) + depth * rand(10, 34),
+      depth,
+      vx: rand(-6, 6),
+      vy: rand(-10, -3),                         // a slow rise, like bubbles under ice
+      rot: rand(0, Math.PI * 2),
+      vr: rand(-0.15, 0.15),
+      accent: Math.random() < 0.3,
+      ox: 0, oy: 0,                              // cursor push offset
+    };
+  }
+
+  function sResize() {
+    sdpr = Math.min(window.devicePixelRatio || 1, 2);
+    vw = window.innerWidth;
+    vh = window.innerHeight;
+    shapesCanvas.width = Math.round(vw * sdpr);
+    shapesCanvas.height = Math.round(vh * sdpr);
+    sctx.setTransform(sdpr, 0, 0, sdpr, 0, 0);
+    const count = Math.round(Math.min(Math.max((vw * vh) / 70000, 9), 20));
+    while (shapes.length < count) shapes.push(makeShape());
+    shapes.length = count;
+  }
+
+  function path(s) {
+    const r = s.size / 2;
+    sctx.beginPath();
+    switch (s.kind) {
+      case 'ring':
+        sctx.arc(0, 0, r, 0, Math.PI * 2);
+        break;
+      case 'square': {
+        const k = r * 0.8;
+        sctx.roundRect ? sctx.roundRect(-k, -k, k * 2, k * 2, k * 0.25) : sctx.rect(-k, -k, k * 2, k * 2);
+        break;
+      }
+      case 'triangle':
+      case 'hexagon': {
+        const n = s.kind === 'triangle' ? 3 : 6;
+        for (let i = 0; i <= n; i++) {
+          const a = (i / n) * Math.PI * 2 - Math.PI / 2;
+          i ? sctx.lineTo(Math.cos(a) * r, Math.sin(a) * r) : sctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        break;
+      }
+      case 'plus': {
+        const k = r * 0.55;
+        sctx.moveTo(-k, 0); sctx.lineTo(k, 0);
+        sctx.moveTo(0, -k); sctx.lineTo(0, k);
+        break;
+      }
+      case 'dots':
+        for (let i = 0; i < 3; i++) {
+          sctx.moveTo((i - 1) * r * 0.6 + 2, 0);
+          sctx.arc((i - 1) * r * 0.6, 0, 2, 0, Math.PI * 2);
+        }
+        break;
+    }
+  }
+
+  function sDraw() {
+    sctx.clearRect(0, 0, vw, vh);
+    const scroll = window.scrollY;
+    sctx.lineCap = 'round';
+    sctx.lineJoin = 'round';
+    for (const s of shapes) {
+      // Nearer shapes travel further with scroll; wrap so the sky never empties
+      const span = vh + 160;
+      let y = (s.y - scroll * 0.12 * s.depth) % span;
+      if (y < -80) y += span;
+      const x = s.x + s.ox;
+      y += s.oy;
+      const a = (s.accent ? palette.accentAlpha : palette.alpha) * (0.45 + 0.55 * s.depth);
+      sctx.save();
+      sctx.translate(x, y);
+      sctx.rotate(s.rot);
+      path(s);
+      sctx.strokeStyle = `rgba(${s.accent ? palette.accent : palette.label}, ${a})`;
+      sctx.lineWidth = 1.25 + s.depth * 0.5;
+      if (s.kind === 'dots') {
+        sctx.fillStyle = sctx.strokeStyle;
+        sctx.fill();
+      } else {
+        sctx.stroke();
+      }
+      sctx.restore();
+    }
+  }
+
+  function sStep(dt) {
+    for (const s of shapes) {
+      s.x += s.vx * dt * s.depth;
+      s.y += s.vy * dt * s.depth;
+      s.rot += s.vr * dt;
+
+      // Wrap horizontally and vertically
+      if (s.x < -80) s.x = vw + 80;
+      if (s.x > vw + 80) s.x = -80;
+      if (s.y < -vh) s.y += vh * 2;
+
+      // Ease away from the cursor, then drift back home
+      let tx = 0, ty = 0;
+      if (mouse) {
+        const span = vh + 160;
+        let y = (s.y - window.scrollY * 0.12 * s.depth) % span;
+        if (y < -80) y += span;
+        const dx = s.x + s.ox - mouse.x;
+        const dy = y + s.oy - mouse.y;
+        const d = Math.hypot(dx, dy);
+        if (d < 170 && d > 0.01) {
+          const push = (1 - d / 170) * 46 * s.depth;
+          tx = (dx / d) * push;
+          ty = (dy / d) * push;
+        }
+      }
+      s.ox += (tx - s.ox) * Math.min(dt * 3, 1);
+      s.oy += (ty - s.oy) * Math.min(dt * 3, 1);
+    }
+  }
+
+  function sLoop(now) {
+    if (!sRunning) return;
+    const dt = Math.min((now - sLast) / 1000, 1 / 20);
+    sLast = now;
+    sStep(dt);
+    sDraw();
+    requestAnimationFrame(sLoop);
+  }
+
+  function sSetRunning() {
+    const should = !document.hidden && !reduceMotion.matches;
+    if (should && !sRunning) {
+      sRunning = true;
+      sLast = performance.now();
+      requestAnimationFrame(sLoop);
+    } else if (!should) {
+      sRunning = false;
+      sDraw();                                   // still frame
+    }
+  }
+
+  readPalette();
+  sResize();
+  sDraw();
+
+  window.addEventListener('resize', () => { sResize(); sDraw(); });
+  window.addEventListener('scroll', () => { if (!sRunning) sDraw(); }, { passive: true });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readPalette(); sDraw(); });
+  reduceMotion.addEventListener('change', sSetRunning);
+  document.addEventListener('visibilitychange', sSetRunning);
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'mouse') mouse = { x: e.clientX, y: e.clientY };
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { mouse = null; });
+
+  sSetRunning();
+}
+
 /* ---------- Footer year ---------- */
 
 const year = document.getElementById('year');
