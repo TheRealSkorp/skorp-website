@@ -4,148 +4,139 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>skorp: Websites and Puck Mods</title>
-  <meta name="description" content="skorp designs and builds websites and makes mods for Puck. Technical team at the European Puck Series.">
+  <meta name="description" content="skorp builds websites and mods for Puck. Technical team at the European Puck Series.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0D14" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to Content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Backdrop: floating geometric shapes and a fine grain, behind everything -->
-  <div class="backdrop" aria-hidden="true">
-    <canvas class="shapes"></canvas>
-    <span class="grain"></span>
-  </div>
-
-  <!-- Functional layer: the only glass on the page -->
-  <header class="nav-wrap">
-    <nav class="nav" aria-label="Primary">
-      <a class="nav-name" href="#top" aria-label="skorp, back to top">skorp</a>
-      <ul class="nav-links">
-        <li><a href="#work">Work</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="#top">skorp</a>
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li class="nav-contact-mobile"><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="button button-secondary button-small header-cta" href="#contact">Contact</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    </div>
   </header>
 
   <main id="main">
-    <!-- HERO -->
+    <!-- Hero: text on the left, the rink on the right -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <canvas class="hero-canvas" aria-hidden="true"></canvas>
-      <div class="container">
-
-        <!-- Signature: the status island -->
-        <div class="island" data-open="false" data-reveal="island">
-          <button class="island-pill" type="button" aria-expanded="false" aria-controls="island-detail">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span class="island-label"><span class="island-kicker">Now</span> Running tech for the EPS</span>
-            <svg class="island-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="island-detail" id="island-detail">
-            <div class="island-detail-inner">
-              <dl class="island-rows">
-                <div class="island-row">
-                  <dt>Team</dt>
-                  <dd>European Puck Series, tech</dd>
-                </div>
-                <div class="island-row">
-                  <dt>Building</dt>
-                  <dd>This portfolio site</dd>
-                </div>
-                <div class="island-row">
-                  <dt>Playing</dt>
-                  <dd>Puck</dd>
-                </div>
-              </dl>
-            </div>
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1 class="hero-title enter" id="hero-title" style="--i:0">I build websites and mods for Puck</h1>
+          <p class="hero-lede enter" style="--i:1">On the technical team at the European Puck Series, where desue and I built the league's website. Open to sites for leagues, teams and communities.</p>
+          <div class="hero-actions enter" style="--i:2">
+            <a class="button button-primary" href="#work">See my work</a>
+            <a class="button button-secondary" href="mailto:skorpionczreal@gmail.com">Email me</a>
           </div>
         </div>
 
-        <h1 class="hero-title" id="hero-title" data-reveal style="--d:120ms">Hi, I'm skorp.</h1>
-        <p class="hero-lede" data-reveal style="--d:220ms">I design and build websites, and make mods for Puck.</p>
-        <div class="hero-actions" data-reveal style="--d:320ms">
-          <a class="button button-primary" href="#work">See My Work</a>
-          <a class="button button-secondary" href="#contact">Get in Touch</a>
-        </div>
+        <!-- Moment: a corner of the rink, with a puck you can shoot -->
+        <figure class="rink enter" style="--i:3" aria-label="A corner of a hockey rink seen from above, with a puck gliding across the ice. Click the ice to shoot the puck.">
+          <svg class="rink-lines" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Boards: the left side runs on past the frame toward center ice -->
+            <path class="boards" d="M -40 6 H 504 A 90 90 0 0 1 594 96 V 304 A 90 90 0 0 1 504 394 H -40" />
+            <!-- Center red line and center circle -->
+            <rect class="line-red" x="54" y="6" width="12" height="388" />
+            <circle class="line-blue-thin" cx="60" cy="200" r="70" />
+            <circle class="dot-blue" cx="60" cy="200" r="5" />
+            <!-- Blue line -->
+            <rect class="line-blue" x="224" y="6" width="14" height="388" />
+            <!-- Neutral zone dots -->
+            <circle class="dot-red" cx="282" cy="108" r="6" />
+            <circle class="dot-red" cx="282" cy="292" r="6" />
+            <!-- End zone faceoff circles -->
+            <g class="faceoff">
+              <circle class="line-red-thin" cx="420" cy="108" r="56" />
+              <circle class="dot-red" cx="420" cy="108" r="7" />
+              <path class="line-red-thin" d="M 400 52 v -10 M 440 52 v -10 M 400 164 v 10 M 440 164 v 10" />
+            </g>
+            <g class="faceoff">
+              <circle class="line-red-thin" cx="420" cy="292" r="56" />
+              <circle class="dot-red" cx="420" cy="292" r="7" />
+              <path class="line-red-thin" d="M 400 236 v -10 M 440 236 v -10 M 400 348 v 10 M 440 348 v 10" />
+            </g>
+            <!-- Goal line, crease and net -->
+            <rect class="line-red" x="538" y="14" width="3" height="372" />
+            <path class="crease" d="M 539 170 A 30 30 0 0 0 539 230 Z" />
+            <path class="net" d="M 541 182 H 556 Q 562 182 562 188 V 212 Q 562 218 556 218 H 541" />
+          </svg>
+          <canvas class="rink-puck" aria-hidden="true"></canvas>
+          <p class="goal-call" aria-hidden="true"></p>
+
+          <!-- Signature: the status island -->
+          <div class="island" data-open="false">
+            <button class="island-pill" type="button" aria-expanded="false" aria-controls="island-detail">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="island-label"><span class="island-kicker">Now</span> Running tech for the EPS</span>
+              <svg class="island-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="island-detail" id="island-detail">
+              <dl class="island-rows">
+                <div class="island-row"><dt>Team</dt><dd>European Puck Series, tech</dd></div>
+                <div class="island-row"><dt>Building</dt><dd>This portfolio site</dd></div>
+                <div class="island-row"><dt>Playing</dt><dd>Puck</dd></div>
+              </dl>
+            </div>
+          </div>
+        </figure>
       </div>
     </section>
-
-    <!-- Ticker: decorative, the same words appear in Services -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <div class="ticker-group">
-          <span>Website Design</span><span class="ticker-dot"></span>
-          <span class="dim">Web Development</span><span class="ticker-dot"></span>
-          <span>Puck Mods</span><span class="ticker-dot"></span>
-          <span class="dim">European Puck Series</span><span class="ticker-dot"></span>
-          <span>EPS Champion Ceremony</span><span class="ticker-dot"></span>
-        </div>
-        <div class="ticker-group">
-          <span>Website Design</span><span class="ticker-dot"></span>
-          <span class="dim">Web Development</span><span class="ticker-dot"></span>
-          <span>Puck Mods</span><span class="ticker-dot"></span>
-          <span class="dim">European Puck Series</span><span class="ticker-dot"></span>
-          <span>EPS Champion Ceremony</span><span class="ticker-dot"></span>
-        </div>
-      </div>
-    </div>
 
     <!-- WORK -->
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="container">
-        <header class="section-head" data-reveal>
-          <p class="eyebrow">Work</p>
-          <h2 class="section-title" id="work-title">Things I've built.</h2>
+        <header class="section-head">
+          <h2 class="section-title" id="work-title">What I've built</h2>
         </header>
 
         <ul class="projects" role="list">
-          <!-- Featured: European Puck Series -->
-          <li data-reveal data-stagger class="card project project-featured">
+          <li class="card project-featured">
             <a class="project-shot" href="https://europeanpuckseries.com" target="_blank" rel="noopener">
-              <img src="images/eps-home.jpg" width="1600" height="1000"
+              <img src="images/eps-home.jpg" width="1600" height="1000" loading="lazy"
                    alt="The European Puck Series homepage: a large 'European Puck Series' headline next to a silver trophy, with Join the Discord and View Standings buttons.">
             </a>
             <div class="project-body">
-              <div class="project-meta">
-                <span class="project-year">Live</span>
-                <span class="project-kind">Website · with desue</span>
-              </div>
+              <p class="meta">Live · Website · with desue</p>
               <h3 class="project-title">European Puck Series</h3>
               <p class="project-desc">The website for the competitive league for Puck on Steam. Standings, fixtures and results, a playoff bracket, team rosters, top scorers and league news, all in one place. I built it with desue as part of the league's technical team.</p>
-              <dl class="stats" aria-label="Season 1 so far">
-                <div><dt>Teams</dt><dd data-count="14">14</dd></div>
-                <div><dt>Games played</dt><dd data-count="217">217</dd></div>
-                <div><dt>Goals tracked</dt><dd data-count="772">772</dd></div>
+              <dl class="scoreboard" aria-label="Season 1 so far">
+                <div><dt>Teams</dt><dd>14</dd></div>
+                <div><dt>Games played</dt><dd>217</dd></div>
+                <div><dt>Goals tracked</dt><dd>772</dd></div>
               </dl>
+              <p class="scoreboard-note">Season 1 so far</p>
               <div class="project-links">
-                <a class="text-link" href="https://europeanpuckseries.com" target="_blank" rel="noopener">Visit the Site<span class="arrow" aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://europeanpuckseries.com" target="_blank" rel="noopener">Visit the site<span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </li>
 
-          <!-- Puck mod -->
-          <li data-reveal data-stagger class="card project">
-            <div class="project-meta">
-              <span class="project-year">Puck mod</span>
-              <span class="project-kind">Steam Workshop</span>
+          <li class="card project-row">
+            <div class="project-row-main">
+              <p class="meta">Puck mod · Steam Workshop</p>
+              <h3 class="project-title">EPS Champion Ceremony</h3>
+              <p class="project-desc">An in-game animation that celebrates the team that wins the European Puck Series</p>
             </div>
-            <h3 class="project-title">EPS Champion Ceremony</h3>
-            <p class="project-desc">An in-game animation that celebrates the team that wins the European Puck Series.</p>
-            <ul class="tags" role="list" aria-label="Category">
-              <li>Puck</li><li>Animation</li><li>EPS</li>
-            </ul>
             <div class="project-links">
-              <a class="text-link" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3839201200" target="_blank" rel="noopener">Get It on Steam<span class="arrow" aria-hidden="true">↗</span></a>
-              <a class="text-link" href="https://steamcommunity.com/id/skorpionczreal/myworkshopfiles/?appid=2994020" target="_blank" rel="noopener">All My Mods<span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3839201200" target="_blank" rel="noopener">Get it on Steam<span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://steamcommunity.com/id/skorpionczreal/myworkshopfiles/?appid=2994020" target="_blank" rel="noopener">All my mods<span aria-hidden="true">↗</span></a>
             </div>
           </li>
         </ul>
@@ -153,28 +144,23 @@
     </section>
 
     <!-- SERVICES -->
-    <section class="section section-alt" id="services" aria-labelledby="services-title">
+    <section class="section section-band" id="services" aria-labelledby="services-title">
       <div class="container">
-        <header class="section-head" data-reveal>
-          <p class="eyebrow">Services</p>
-          <h2 class="section-title" id="services-title">What I do.</h2>
+        <header class="section-head">
+          <h2 class="section-title" id="services-title">What I can build for you</h2>
         </header>
-
         <ul class="services" role="list">
-          <li data-reveal data-stagger class="card service">
-            <svg class="service-icon draw" viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="1" x="3" y="4" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path pathLength="1" d="M3 8.5h18M8 21h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <h3 class="service-title">Website Design</h3>
-            <p class="service-desc">Layouts, type and color that fit who the site is for, on phones and desktops, in light and dark.</p>
+          <li>
+            <h3>Website design</h3>
+            <p>Layouts, type and color that fit who the site is for, on phones and desktops, in light and dark</p>
           </li>
-          <li data-reveal data-stagger class="card service">
-            <svg class="service-icon draw" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <h3 class="service-title">Web Development</h3>
-            <p class="service-desc">Building the whole site, from the first page to things like standings, schedules and team pages.</p>
+          <li>
+            <h3>Web development</h3>
+            <p>The whole site, from the first page to standings, schedules and team pages</p>
           </li>
-          <li data-reveal data-stagger class="card service">
-            <svg class="service-icon draw" viewBox="0 0 24 24" aria-hidden="true"><ellipse pathLength="1" cx="12" cy="9" rx="8" ry="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path pathLength="1" d="M4 9v5c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-            <h3 class="service-title">Puck Mods</h3>
-            <p class="service-desc">Mods for Puck, the hockey game on Steam, like the EPS Champion Ceremony.</p>
+          <li>
+            <h3>Puck mods</h3>
+            <p>Mods for Puck on Steam, like the EPS Champion Ceremony</p>
           </li>
         </ul>
       </div>
@@ -182,26 +168,25 @@
 
     <!-- ABOUT -->
     <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container about">
-        <header class="section-head" data-reveal>
-          <p class="eyebrow">About</p>
-          <h2 class="section-title" id="about-title">A bit about me.</h2>
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" id="about-title">About</h2>
         </header>
         <div class="about-grid">
-          <div class="about-bio" data-reveal>
+          <div class="about-bio">
             <p>I'm skorp. I design and build websites, and I make mods for Puck, the hockey game on Steam.</p>
             <p>I'm on the technical team at the European Puck Series, where desue and I built the league's website. If your league, team or community needs one, I'd like to hear about it.</p>
           </div>
-          <div class="about-stack" data-reveal style="--d:120ms">
-            <div class="stack-group">
-              <h3 class="subhead">What I do</h3>
-              <ul class="stack-list" role="list">
+          <div class="about-lists">
+            <div>
+              <h3 class="list-label">What I do</h3>
+              <ul class="plain-list" role="list">
                 <li>Website design</li><li>Web development</li><li>Puck mods</li>
               </ul>
             </div>
-            <div class="stack-group">
-              <h3 class="subhead">Currently</h3>
-              <ul class="stack-list" role="list">
+            <div>
+              <h3 class="list-label">Currently</h3>
+              <ul class="plain-list" role="list">
                 <li>Technical team, European Puck Series</li>
               </ul>
             </div>
@@ -212,20 +197,21 @@
 
     <!-- CONTACT -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <p class="eyebrow" data-reveal>Contact</p>
-        <h2 class="contact-title" id="contact-title" data-reveal style="--d:80ms">Let's make something.</h2>
-        <p class="section-lede" data-reveal style="--d:160ms">Need a website or have an idea for a Puck mod? Get in touch.</p>
-        <div class="hero-actions" data-reveal style="--d:240ms">
-          <a class="button button-primary" href="mailto:skorpionczreal@gmail.com">Email Me</a>
+      <div class="container contact-grid">
+        <div>
+          <h2 class="contact-title" id="contact-title">Building something for Puck?</h2>
+          <p class="section-lede">Email me about a website or a mod</p>
         </div>
-        <p class="contact-email" data-reveal style="--d:280ms">skorpionczreal@gmail.com</p>
-        <ul class="socials" role="list" aria-label="Elsewhere" data-reveal style="--d:320ms">
-          <li><a class="text-link" href="https://github.com/TheRealSkorp" target="_blank" rel="noopener">GitHub<span class="arrow" aria-hidden="true">↗</span></a></li>
-          <li><a class="text-link" href="https://steamcommunity.com/id/skorpionczreal/myworkshopfiles/?appid=2994020" target="_blank" rel="noopener">Steam Workshop<span class="arrow" aria-hidden="true">↗</span></a></li>
-          <li><a class="text-link" href="https://europeanpuckseries.com/staff" target="_blank" rel="noopener">EPS Staff Page<span class="arrow" aria-hidden="true">↗</span></a></li>
-          <li><a class="text-link" href="https://discord.com/users/926138301327503430" target="_blank" rel="noopener">Discord<span class="arrow" aria-hidden="true">↗</span></a></li>
-        </ul>
+        <div class="contact-side">
+          <a class="button button-primary" href="mailto:skorpionczreal@gmail.com">Email me</a>
+          <p class="contact-email">skorpionczreal@gmail.com</p>
+          <ul class="contact-links" role="list" aria-label="Elsewhere">
+            <li><a class="text-link" href="https://github.com/TheRealSkorp" target="_blank" rel="noopener">GitHub<span aria-hidden="true">↗</span></a></li>
+            <li><a class="text-link" href="https://steamcommunity.com/id/skorpionczreal/myworkshopfiles/?appid=2994020" target="_blank" rel="noopener">Steam Workshop<span aria-hidden="true">↗</span></a></li>
+            <li><a class="text-link" href="https://europeanpuckseries.com/staff" target="_blank" rel="noopener">EPS staff page<span aria-hidden="true">↗</span></a></li>
+            <li><a class="text-link" href="https://discord.com/users/926138301327503430" target="_blank" rel="noopener">Discord<span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
@@ -233,7 +219,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <p>© <span id="year">2026</span> skorp</p>
-      <a class="text-link" href="#top">Back to Top</a>
+      <a class="footer-link" href="#top">Back to top</a>
     </div>
   </footer>
 
