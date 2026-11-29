@@ -8,6 +8,8 @@ Plain HTML, CSS and JavaScript, with no build step. Open `index.html` in a brows
 python -m http.server 5173
 ```
 
+Hosted on Railway: the `Dockerfile` serves the files with Caddy on the port Railway provides.
+
 - `index.html`: page content
 - `styles.css`: design tokens, layout and motion
 - `script.js`: status island, nav highlight, scroll reveals and the hero puck animation
