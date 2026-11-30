@@ -531,6 +531,53 @@ a { color: inherit; text-decoration: none; }
   object-fit: cover;
 }
 
+/* Moment: the ceremony clip, framed like the screenshot above it */
+.project-clip { position: relative; }
+.project-clip video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.clip-toggle {
+  all: unset;
+  box-sizing: border-box;
+  position: absolute;
+  right: 12px;                   /* the mod's own captions sit bottom left */
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding-inline: 12px;
+  border-radius: 18px;
+  background: var(--island-bg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: var(--island-text);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.clip-toggle[hidden] { display: none; }
+.clip-toggle::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  /* Pause: two bars */
+  clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0);
+}
+.clip-toggle[aria-pressed="false"]::before {
+  /* Play: a triangle */
+  clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+}
+.clip-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 639px) {
+  .clip-toggle { height: 44px; border-radius: 22px; padding-inline: 16px; }
+}
+
 .project-body {
   display: flex;
   flex-direction: column;

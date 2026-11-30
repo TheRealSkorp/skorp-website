@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Source for images/og.png, the link preview card (1200 x 630).
+       Uses the site's dark tokens. Rebuild the PNG after editing (see README). -->
+  <defs>
+    <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#161B26"/>
+      <stop offset="1" stop-color="#11151E"/>
+    </linearGradient>
+    <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="150" y1="330" x2="372" y2="196">
+      <stop offset="0" stop-color="#EEF0F5" stop-opacity="0"/>
+      <stop offset="1" stop-color="#EEF0F5" stop-opacity="0.32"/>
+    </linearGradient>
+    <clipPath id="rink-clip">
+      <rect width="600" height="400" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0B0D14"/>
+
+  <!-- Text -->
+  <g font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="72" y="112" font-size="30" font-weight="600" letter-spacing="-0.4" fill="#EEF0F5">skorp</text>
+    <text font-size="56" font-weight="500" letter-spacing="-1.2" fill="#EEF0F5">
+      <tspan x="72" y="262">I build websites</tspan>
+      <tspan x="72" y="328">and mods for Puck</tspan>
+    </text>
+    <text x="72" y="388" font-size="24" fill="#A3A9B8">For leagues, teams and communities</text>
+
+    <!-- Signature: the status island -->
+    <rect x="72" y="466" width="328" height="48" rx="24" fill="#111827" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <circle cx="98" cy="490" r="6" fill="#4CC38A"/>
+    <text x="116" y="497" font-size="19" font-weight="500" fill="#A3A9B8">Now <tspan fill="#EEF0F5">Running tech for the EPS</tspan></text>
+
+    <text x="72" y="568" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#7A8296">skorp.site</text>
+  </g>
+
+  <!-- The rink corner, same drawing as the hero, at 0.92 scale -->
+  <g transform="translate(588 131) scale(0.92)">
+    <g clip-path="url(#rink-clip)">
+      <rect width="600" height="400" fill="url(#ice)"/>
+      <g opacity="0.85">
+        <rect x="54" y="6" width="12" height="388" fill="#E5484D"/>
+        <circle cx="60" cy="200" r="70" fill="none" stroke="#6B9BFF" stroke-width="2.5"/>
+        <circle cx="60" cy="200" r="5" fill="#6B9BFF"/>
+        <rect x="224" y="6" width="14" height="388" fill="#6B9BFF"/>
+        <circle cx="282" cy="108" r="6" fill="#E5484D"/>
+        <circle cx="282" cy="292" r="6" fill="#E5484D"/>
+        <g fill="none" stroke="#E5484D" stroke-width="2.5">
+          <circle cx="420" cy="108" r="56"/>
+          <path d="M 400 52 v -10 M 440 52 v -10 M 400 164 v 10 M 440 164 v 10"/>
+          <circle cx="420" cy="292" r="56"/>
+          <path d="M 400 236 v -10 M 440 236 v -10 M 400 348 v 10 M 440 348 v 10"/>
+        </g>
+        <circle cx="420" cy="108" r="7" fill="#E5484D"/>
+        <circle cx="420" cy="292" r="7" fill="#E5484D"/>
+        <rect x="538" y="14" width="3" height="372" fill="#E5484D"/>
+      </g>
+      <path d="M 539 170 A 30 30 0 0 0 539 230 Z" fill="#6B9BFF" fill-opacity="0.14" stroke="#E5484D" stroke-width="2"/>
+      <path d="M 541 182 H 556 Q 562 182 562 188 V 212 Q 562 218 556 218 H 541" fill="none" stroke="#EEF0F5" stroke-opacity="0.22" stroke-width="3"/>
+      <path d="M -40 6 H 504 A 90 90 0 0 1 594 96 V 304 A 90 90 0 0 1 504 394 H -40" fill="none" stroke="#EEF0F5" stroke-opacity="0.22" stroke-width="3"/>
+
+      <!-- Puck heading for the net, with its skate mark -->
+      <path d="M 150 330 Q 262 288 372 196" fill="none" stroke="url(#trail)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="373.5" cy="197" r="9" fill="#000000" fill-opacity="0.3"/>
+      <circle cx="372" cy="195" r="9" fill="#EEF0F5"/>
+    </g>
+    <rect width="600" height="400" rx="22" fill="none" stroke="#EEF0F5" stroke-opacity="0.08" stroke-width="1.5"/>
+  </g>
+</svg>

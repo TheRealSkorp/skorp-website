@@ -279,6 +279,35 @@ if (rink && puckCanvas && puckCanvas.getContext) {
   setRunning();
 }
 
+/* ---------- Moment: the ceremony clip ----------
+   Plays while it is on screen and the tab is visible. Under Reduce Motion it
+   starts on the poster and only plays when asked. The button always wins. */
+
+const clip = document.querySelector('.project-clip');
+const clipVideo = clip?.querySelector('video');
+const clipToggle = clip?.querySelector('.clip-toggle');
+
+if (clipVideo && clipToggle) {
+  let wantsPlay = !reduceMotion.matches;
+  let inView = false;
+
+  function updateClip() {
+    clipToggle.textContent = wantsPlay ? 'Pause' : 'Play';
+    clipToggle.setAttribute('aria-pressed', String(wantsPlay));
+    clipToggle.setAttribute('aria-label', `${wantsPlay ? 'Pause' : 'Play'} the ceremony clip`);
+    if (wantsPlay && inView && !document.hidden) clipVideo.play().catch(() => {});
+    else clipVideo.pause();
+  }
+
+  clipToggle.hidden = false;
+  clipToggle.addEventListener('click', () => { wantsPlay = !wantsPlay; updateClip(); });
+  reduceMotion.addEventListener('change', () => { wantsPlay = !reduceMotion.matches; updateClip(); });
+  document.addEventListener('visibilitychange', updateClip);
+  new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; updateClip(); }, { rootMargin: '200px 0px' })
+    .observe(clip);
+  updateClip();
+}
+
 /* ---------- Footer year ---------- */
 
 const year = document.getElementById('year');
