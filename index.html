@@ -27,6 +27,9 @@
   <link rel="stylesheet" href="/styles.css?v=2">
   <link rel="stylesheet" href="/css/arena.css">
   <link rel="stylesheet" href="/css/work.css">
+  <link rel="stylesheet" href="/css/bots.css">
+  <link rel="stylesheet" href="/css/schedule.css">
+  <link rel="stylesheet" href="/css/transfer.css">
   <link rel="stylesheet" href="/css/demos.css">
   <link rel="stylesheet" href="/css/metal.css">
   <script type="importmap">{ "imports": { "three": "/vendor/three/three.module.min.js" } }</script>
@@ -270,6 +273,24 @@
             </div>
           </div>
         </article>
+
+        <!-- Working demos of two Discord bots: js/schedule.js and js/transfer.js fill the empty slots -->
+        <section class="bots" aria-labelledby="bots-title">
+          <header class="bots-intro">
+            <h3 class="work-title" id="bots-title">The bots behind the league</h3>
+            <p class="work-desc">Two Discord bots I wrote for the EPS. Try them here, with made-up teams and the real rules.</p>
+          </header>
+          <article class="bot" aria-labelledby="schedule-title">
+            <h4 class="bot-title" id="schedule-title">Schedule bot</h4>
+            <p class="bot-text">Two teams agree on a match time without leaving Discord. Type tomorrow, zítra, 8pm or 2130, and everyone sees it in their own time zone.</p>
+            <div class="schedule"></div>
+          </article>
+          <article class="bot" aria-labelledby="transfer-title">
+            <h4 class="bot-title" id="transfer-title">Transfer bot</h4>
+            <p class="bot-text">Players register, teams make offers, and rosters update by themselves, in Discord and on the website.</p>
+            <div class="transfer"></div>
+          </article>
+        </section>
       </div>
     </section>
 

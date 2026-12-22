@@ -77,6 +77,8 @@ function mountNear(selector, load, needsWebGL) {
 }
 mountNear('.arena', async (el) => (await import('/js/arena.js')).mountArena(el), true);
 mountNear('#work', async (el) => (await import('/js/work.js')).mountWork(el));
+mountNear('.schedule', async (el) => (await import('/js/schedule.js')).mountSchedule(el));
+mountNear('.transfer', async (el) => (await import('/js/transfer.js')).mountTransfer(el));
 mountNear('.bento', async (el) => (await import('/js/demos.js')).mountDemos(el));
 mountNear('.medal', async (el) => (await import('/js/medal.js')).mountMedal(el), true);
 mountNear('.cup', async (el) => (await import('/js/cup.js')).mountCup(el), true);

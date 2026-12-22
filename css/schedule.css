@@ -1,0 +1,300 @@
+/* The schedule bot: the match card on the left, one moment on four clocks on the right.
+   Markup comes from js/schedule.js, the shared bot pieces are in bots.css */
+
+/* Registered, so the line, the times and all four strips glide as one */
+@property --schedule-t { syntax: "<number>"; inherits: true; initial-value: 20; }
+@property --schedule-hours { syntax: "<number>"; inherits: true; initial-value: 27; }
+@property --schedule-side { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --schedule-gap { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
+.schedule {
+  --schedule-night: color-mix(in srgb, var(--text) 13%, var(--page));
+  --schedule-evening: color-mix(in srgb, var(--accent) 38%, var(--page));
+  container: schedule / inline-size;
+  margin-top: 32px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+@media (prefers-color-scheme: dark) {
+  .schedule {
+    --schedule-night: color-mix(in srgb, var(--accent) 12%, var(--page));
+    --schedule-evening: color-mix(in srgb, var(--accent) 46%, var(--page));
+  }
+}
+
+.schedule [hidden] { display: none; }
+
+/* ---------- Seats ---------- */
+
+.schedule-seats { min-width: 0; margin: 0 0 16px; padding: 0; border: 0; }
+.schedule-seats legend { padding: 0; }
+.schedule-seats > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.schedule-seats label { position: relative; cursor: pointer; }
+.schedule-seats input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease);
+}
+.schedule-seats input:checked { background: var(--card); box-shadow: 0 0 0 1px var(--hairline), 0 1px 2px rgba(17, 24, 39, 0.10); }
+.schedule-seats input:focus-visible { border-radius: 6px; }
+.schedule-seats span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 36px;
+  font-weight: 500;
+  color: var(--text-2);
+  pointer-events: none;
+}
+.schedule-seats input:checked + span { color: var(--text); }
+
+/* ---------- Card ---------- */
+
+.schedule-match { display: flex; align-items: center; }
+.schedule-match .demo-crest { width: 44px; }
+.schedule-match .demo-crest + .demo-crest { margin-inline: 8px 16px; }
+.schedule-teams { font-size: 1.0625rem; font-weight: 600; font-stretch: 112%; line-height: 1.2; text-wrap: balance; }
+.schedule-format { margin-top: 2px; font-size: 0.875rem; color: var(--text-2); }
+
+.schedule-status { min-height: calc(1.5rem + 2.8em); margin-top: 16px; color: var(--text-2); text-wrap: pretty; }
+.schedule-status strong { display: block; font-size: 1.25rem; font-stretch: 118%; line-height: 1.5rem; color: var(--text); }
+.schedule-status s { font-variant-numeric: tabular-nums; }
+
+/* Form and answer share one cell, so the card keeps its height */
+.schedule-swap { display: grid; container-type: inline-size; margin-top: 16px; }
+:where(.schedule-swap *) { transition-property: none; }     /* visible at once, so the next field can take the focus */
+.schedule-swap > * { grid-area: 1 / 1; min-width: 0; }
+.schedule-swap > .is-away { visibility: hidden; }
+
+.schedule-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 12px; align-content: start; }
+.schedule-form > :nth-child(n + 3) { grid-column: 1 / -1; }
+.schedule-form :is(.bot-hint, .bot-actions) { margin-top: 0; }
+.schedule-chips { display: flex; gap: 8px; margin-top: 8px; }
+.schedule-chip {
+  height: 36px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--text-2);
+  font: 500 0.875rem var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+.schedule-chip:focus-visible { border-radius: 8px; }
+.schedule-zone { position: relative; }
+.schedule-zone select { appearance: none; padding-right: 40px; text-overflow: ellipsis; cursor: pointer; }
+.schedule-zone option { background: var(--card); color: var(--text); }
+.schedule-zone svg { position: absolute; right: 12px; bottom: 14px; width: 16px; height: 16px; pointer-events: none; }
+.schedule-hint { min-height: 2.8em; font-variant-numeric: tabular-nums; }
+.schedule-form:has([aria-invalid="true"]) .schedule-hint { color: var(--rink-red); font-weight: 500; }
+.schedule-board:has([aria-invalid="true"]) :is(.schedule-time, .schedule-line) { opacity: 0.5; }     /* still the last time it understood */
+.schedule .button { border: 0; font-family: var(--font-sans); cursor: pointer; }
+
+.schedule-answer { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+.schedule-turn { padding-top: 16px; border-top: 1px solid var(--hairline); }
+.schedule-turn .bot-hint { margin-top: 0; }
+.schedule-answer dl { display: grid; gap: 12px; }
+.schedule-answer dt { font-size: 0.875rem; color: var(--text-2); }
+.schedule-answer dd { color: var(--text-2); }
+.schedule-answer dt + dd {
+  color: var(--text);
+  font-size: min(2rem, 8.6cqi);
+  font-weight: 600;
+  font-stretch: 118%;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.schedule-answer [data-gone] dt + dd { color: var(--text-3); text-decoration: line-through 2px; }
+
+/* ---------- One moment, four clocks ---------- */
+
+.schedule-clocks { display: flex; flex-direction: column; margin: 0; min-width: 0; }
+.schedule-date { font-size: 1.375rem; font-weight: 560; font-stretch: 118%; line-height: 1.2; }
+
+.schedule-rows {
+  --schedule-moves: line;
+  --schedule-span: var(--schedule-hours);
+  --schedule-from: 0;
+  --schedule-at: calc(var(--schedule-t) / var(--schedule-hours));
+  --schedule-hour: calc(100cqi / var(--schedule-span));
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  gap: 24px;
+  container-type: inline-size;
+  margin-top: 24px;
+  touch-action: pan-y;                /* sideways moves the time, up and down still scrolls */
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.schedule-clocks {
+  transition: --schedule-t 300ms var(--ease), --schedule-hours 300ms var(--ease), --schedule-gap 300ms var(--ease);
+}
+.schedule-clocks.is-dragging { transition-duration: 80ms; }
+.is-dragging .schedule-rows { cursor: grabbing; }
+.schedule-clocks[data-locked] .schedule-rows { cursor: auto; }
+
+.schedule-row { --schedule-side: 1; position: relative; display: flex; flex-direction: column; justify-content: flex-end; transition: --schedule-side 300ms var(--ease); }
+.schedule-rows[data-side="right"] .schedule-row { --schedule-side: 0; }
+
+.schedule-name { position: absolute; bottom: 48px; left: 0; font-weight: 500; color: var(--text-2); }
+.schedule-rows[data-side="right"] .schedule-name { left: auto; right: 0; }
+.schedule-name span { font-size: 0.8125rem; font-weight: 400; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.schedule-row[data-mine] .schedule-name { color: var(--text); font-weight: 600; }
+
+/* The time rides on the line, on whichever side has room */
+.schedule-time {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: max-content;
+  translate: calc(var(--schedule-at) * 100cqi + 14px - var(--schedule-side) * (100% + 28px));
+  font-variant-numeric: tabular-nums;
+}
+.schedule-time b { font-size: 3.5rem; font-weight: 600; font-stretch: 118%; line-height: 1; letter-spacing: -0.03em; }
+.schedule-time span { font-size: 1.0625rem; font-weight: 500; color: var(--text-2); }
+.schedule-rows[data-side="left"] .schedule-time { flex-direction: row-reverse; }
+
+.schedule-strip { height: 40px; margin-top: 4px; overflow: clip; border-radius: 8px; }
+.schedule-tape {
+  display: flex;
+  height: 100%;
+  width: calc(100% * (var(--schedule-hours) + 17) / var(--schedule-span));     /* the day and 17 spare hours, see js/schedule.js */
+  transform: translateX(calc((-8 - var(--schedule-from)) * var(--schedule-hour)));
+}
+.schedule-tape span {
+  position: relative;
+  width: calc(100% / (var(--schedule-hours) + 17));     /* not in cqi: that would lay out all cells again on every step of a drag */
+  flex: none;
+  padding-left: 3px;
+  border-left: 1px solid var(--page);
+  background: var(--schedule-tone);
+  --schedule-tone: color-mix(in srgb, var(--schedule-evening) var(--schedule-light), var(--schedule-night));
+  color: var(--text);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  line-height: 40px;
+  font-variant-numeric: tabular-nums;
+}
+.schedule-tape .is-other-day { background: color-mix(in srgb, var(--schedule-tone) 35%, var(--page)); color: var(--text-2); }
+.schedule-tape .is-now { color: transparent; }
+.schedule-tape :is([data-midnight], :not(:empty)) { z-index: 1; }
+.schedule-tape [data-midnight] { border-left-width: 4px; }
+.schedule-tape [data-midnight]::before { content: attr(data-midnight); font-weight: 600; }
+.schedule-tape [data-tight]::before { visibility: hidden; }
+
+.schedule-moment {
+  position: absolute;
+  inset: 0 auto -44px 0;
+  width: 0;
+  translate: calc(var(--schedule-at) * 100cqi);
+}
+.schedule-line {
+  position: absolute;
+  inset: 0 -3px 18px;
+  background: linear-gradient(var(--accent) calc(100% - var(--schedule-gap)), transparent 0) 0 0 / 100% 18px no-repeat round;
+  box-shadow: 0 0 0 2px var(--page);      /* cuts the strips where the moment is */
+}
+.schedule-clocks:not([data-line="agreed"]) { --schedule-gap: 6px; }     /* dashed until both agree */
+.schedule-clocks[data-line="none"] .schedule-line { opacity: 0.4; }
+.schedule-puck {
+  position: absolute;
+  bottom: 0;
+  left: -18px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--island-bg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  color: var(--island-text);
+  transition: opacity 200ms var(--ease);
+}
+.schedule-puck svg { width: 20px; height: 20px; }
+.schedule-puck:focus-visible { border-radius: 50%; }
+.schedule-clocks[data-locked] .schedule-puck { opacity: 0; }
+.schedule-help { margin-top: 52px; font-size: 0.8125rem; color: var(--text-3); transition: opacity 200ms var(--ease); }
+.schedule-clocks[data-locked] .schedule-help { opacity: 0; }
+
+@media (hover: hover) {
+  .schedule-chip:hover { background: var(--raised); color: var(--text); }
+}
+@media (max-width: 639px) {
+  .schedule-seats span, .schedule-chip { height: 44px; }
+}
+@media (hover: none) { .schedule-keys { display: none; } }
+
+/* ---------- Room ---------- */
+
+/* The strips come first while the two are stacked, so they stay in view above the keyboard */
+.schedule-board { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.schedule-clocks { order: -1; }
+
+/* Two lines of an error message become three */
+@container (max-width: 340px) {
+  .schedule-hint { min-height: 4.2em; }
+}
+
+@container schedule (min-width: 920px) {
+  .schedule-board { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; }
+  .schedule-clocks { order: 0; }
+}
+@container schedule (min-width: 1040px) {
+  .schedule-board { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; }
+}
+
+/* The big time passes over the zone's name around midday, so the two get their own lines */
+@container schedule (min-width: 1120px) {
+  .schedule-name { font-size: 0.875rem; line-height: 1.25; }
+  .schedule-name span { display: block; }
+  .schedule-rows[data-side="right"] .schedule-name { text-align: right; }
+}
+@container schedule (min-width: 560px) and (max-width: 1119px) {
+  .schedule-rows { gap: 14px; margin-top: 20px; }
+  .schedule-row .schedule-name, .schedule-rows[data-side="right"] .schedule-name { position: static; line-height: 20px; }
+  .schedule-time b { font-size: 2.75rem; }
+}
+/* Stacked, the date sits right under the title and must not compete with it */
+@container schedule (max-width: 919px) {
+  .schedule-date { font-size: 1.0625rem; font-weight: 600; font-stretch: 112%; }
+}
+
+/* On a narrow screen the line stands still and the strips run under it, half a day at a time */
+@container schedule (max-width: 559px) {
+  .schedule-card { display: flex; flex-direction: column; min-height: 540px; }     /* the tallest state: two times and three buttons */
+  .schedule-status { min-height: 0; }
+  .schedule-swap { flex: 1; }
+  .schedule-rows {
+    --schedule-moves: strips;
+    --schedule-span: 12;
+    --schedule-from: calc(var(--schedule-t) - 6);
+    --schedule-at: 0.5;
+  }
+  .schedule-row, .schedule-rows[data-side="right"] .schedule-row { --schedule-side: 1; }
+  .schedule-rows .schedule-time { flex-direction: row-reverse; }
+  .schedule-name, .schedule-rows[data-side="right"] .schedule-name { left: calc(50% + 14px); right: auto; font-size: 0.875rem; line-height: 1.25; }
+  .schedule-name span { display: block; }
+  .schedule-time b { font-size: min(2.5rem, 11.4cqi); line-height: 2.5rem; }
+  .schedule-tape [data-tight]::before { visibility: visible; }
+  .schedule-strip { mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent); }
+}

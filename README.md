@@ -16,6 +16,7 @@ Hosted on Railway: the `Dockerfile` and `Caddyfile` serve the files on the port 
 - `js/` and `css/`: one file each per piece
   - `arena`: the 3D rink and shooting challenge in the hero
   - `work`: EPS screens, the Season 1 bracket and the ceremony clip
+  - `schedule`, `transfer`, `bots`: working demos of the two EPS Discord bots, and what they share
   - `demos`: the team color and league table demos
   - `cup`, `medal`, `metal`: the 3D trophy and medal, and what they share
   - `sharpness`: lowers the 3D resolution on slow graphics cards

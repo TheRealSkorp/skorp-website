@@ -603,17 +603,24 @@ a { color: inherit; text-decoration: none; }
    Their real heights, so nothing below them jumps when they arrive */
 
 .is-unavailable { display: none !important; }
+.schedule { min-height: 594px; }
+.transfer { min-height: 520px; }
 .cup { min-height: 642px; }
 .medal { min-height: 537px; }
 [data-demo="team"] { min-height: 620px; }
 [data-demo="league"] { min-height: 362px; }
 @media (max-width: 1099px) {
+  .transfer { min-height: 580px; }
   [data-demo="team"] { min-height: 667px; }
+}
+@media (max-width: 983px) {
+  .schedule { min-height: 1211px; }
 }
 @media (max-width: 967px) {
   [data-demo="league"] { min-height: 698px; }
 }
 @media (max-width: 899px) {
+  .transfer { min-height: 856px; }
   .arena { min-height: calc(min(96vw, 560px) + 97px); }
   [data-demo="team"] { min-height: 620px; }
 }
@@ -621,7 +628,14 @@ a { color: inherit; text-decoration: none; }
   .cup { min-height: 482px; }
 }
 @media (max-width: 639px) {
+  .transfer { min-height: 879px; }
   [data-demo="team"] { min-height: 667px; }
+}
+@media (max-width: 607px) {
+  .schedule { min-height: 1194px; }
+}
+@media (max-width: 567px) {
+  .transfer { min-height: calc(min(100vw - 48px, 480px) + 587px); }
 }
 @media (max-width: 479px) {
   [data-demo="team"] { min-height: 751px; }

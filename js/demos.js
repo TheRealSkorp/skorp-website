@@ -146,7 +146,7 @@ function initialsOf(name) {
   return words.length > 1 ? words[0] + words.at(-1) : words[0];
 }
 
-function drawCrest(slot, name, hex) {
+export function drawCrest(slot, name, hex) {
   const { l, c, h } = toOklch(hex);
   const { field, name: text } = palette(hex).light;
   const colors = { field, text, shade: toHex(l > 0.35 ? l - 0.09 : l + 0.09, c, h), edge: toHex(0.24, Math.min(c, 0.08), h) };
