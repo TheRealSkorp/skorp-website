@@ -1,0 +1,125 @@
+/* Hero rink: canvas plus a small scoreboard. Fills the hero from 900px up, a block under the text below that. */
+
+.arena {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.arena-canvas {
+  display: block;
+  width: 100%;
+  height: min(96vw, 560px);
+  touch-action: pan-y pinch-zoom;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 86%, transparent 100%);
+}
+.arena-canvas.is-aiming { cursor: crosshair; }
+
+/* The canvas edge is masked away, so its focus ring lives on the wrapper */
+.arena:has(.arena-canvas:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 20px;
+  outline: 2px solid var(--accent);
+  pointer-events: none;
+}
+
+.arena-hud {
+  position: sticky;             /* in view for the whole game on a phone */
+  bottom: 12px;
+  z-index: 2;
+  margin: 0 var(--gutter);
+  padding: 12px;
+  border-radius: 20px;
+  background: var(--island-bg);
+  color: var(--island-text);
+}
+
+.arena-board {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.arena-stats {
+  display: flex;
+  flex: 1;
+  gap: 24px;
+  margin: 0;
+  padding-inline: 8px 20px;
+}
+.arena-stats dt {
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  color: var(--island-text-2);
+}
+.arena-stats dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-stretch: 118%;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.arena-stats [data-time] { min-width: 3.6em; }
+
+.arena-button {
+  height: 44px;
+  min-width: 104px;
+  padding-inline: 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--island-text);
+  color: #111827;
+  font: 500 0.9375rem var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), transform 150ms var(--ease);
+}
+.arena-button:hover { background: #fff; }
+.arena-button:active { transform: scale(0.98); }
+
+.arena-hint {
+  margin: 0 8px 8px;
+  font-size: 0.875rem;
+  color: var(--island-text-2);
+}
+
+.arena-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 479px) {
+  .arena-stats { gap: 16px; padding-inline: 8px 12px; }
+}
+
+@media (min-width: 900px) {
+  .arena {
+    position: absolute;
+    inset: 0;
+  }
+  .arena-canvas {
+    height: 100%;
+    mask-image:
+      linear-gradient(to right, transparent 20%, #000 42%),
+      linear-gradient(to bottom, transparent 0, #000 22%, #000 97%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .arena:has(.arena-canvas:focus-visible)::after { left: 50%; }
+  .arena-hud {
+    position: absolute;
+    right: max(var(--gutter), (100% - var(--max)) / 2);
+    bottom: 32px;
+    margin: 0;
+  }
+}

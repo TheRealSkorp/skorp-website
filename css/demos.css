@@ -1,0 +1,352 @@
+/* Demos for the services section. Markup comes from js/demos.js. */
+
+.demo {
+  container-type: inline-size;
+  width: 100%;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.demo :where(p, figure, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.demo [hidden] { display: none; }
+.demo-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Crest ---------- */
+
+.demo-crest { display: block; flex: none; }
+.demo-crest svg { display: block; width: 100%; height: auto; overflow: visible; }
+.demo-crest path, .demo-crest text { transition: fill 240ms var(--ease), stroke 240ms var(--ease); }
+.demo-crest-edge { fill: var(--crest-edge); stroke: var(--crest-edge); stroke-width: 16; stroke-linejoin: round; }
+.demo-crest-felt { fill: #FFF; stroke: #FFF; stroke-width: 8; stroke-linejoin: round; }
+.demo-crest-stitch { fill: none; stroke: #8A93A3; stroke-width: 0.9; stroke-dasharray: 3 2.2; }
+.demo-crest-field { fill: var(--crest-field); }
+.demo-crest-shade { fill: var(--crest-shade); }
+.demo-crest text {
+  fill: var(--crest-text);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* ---------- Pick your team's color ---------- */
+
+.demo-controls { display: grid; gap: 16px; }
+.demo-label { display: block; padding: 0; font-size: 0.875rem; font-weight: 500; color: var(--text); }
+.demo-color-name { margin-left: 4px; font-weight: 400; color: var(--text-2); }
+
+.demo-input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: 4px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--text);
+  font: 500 1rem var(--font-sans);
+  transition: box-shadow 150ms var(--ease);
+}
+.demo-input:hover { box-shadow: inset 0 0 0 1px var(--text-3); }
+.demo-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+
+.demo-swatches { display: flex; flex-wrap: wrap; row-gap: 8px; align-items: center; margin: 4px 0 0 -6px; }
+.demo-swatches [type="radio"] {
+  appearance: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.demo-swatches [type="radio"]::before,
+.demo-swatches [type="radio"]::after { content: ""; position: absolute; border-radius: 50%; }
+.demo-swatches [type="radio"]::before {
+  inset: 8px;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  transition: transform 150ms var(--ease);
+}
+.demo-swatches [type="radio"]::after {
+  inset: 4px;
+  border: 2px solid var(--text);
+  opacity: 0;
+  transition: opacity 150ms var(--ease);
+}
+.demo-swatches [type="radio"]:active::before { transform: scale(0.92); }
+.demo-swatches [type="radio"]:checked::after { opacity: 1; }
+.demo-swatches [type="radio"]:focus-visible { outline-offset: 0; border-radius: 50%; }
+
+.demo-custom {
+  display: inline-flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  margin-left: 6px;
+  padding-inline: 8px 10px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+.demo-custom[data-on="true"] { box-shadow: inset 0 0 0 2px var(--text); }
+.demo-custom:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.demo-custom input {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  outline: 0;
+  cursor: pointer;
+}
+.demo-custom input::-webkit-color-swatch-wrapper { padding: 0; }
+.demo-custom input::-webkit-color-swatch { border: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--hairline); }
+.demo-custom input::-moz-color-swatch { border: 0; border-radius: 50%; }
+
+.demo-panels { display: grid; gap: 12px; margin-top: 16px; }
+.demo-panel { container-type: inline-size; }
+.demo-panel figcaption { margin-bottom: 4px; font-size: 0.8125rem; color: var(--text-2); }
+
+.demo-header {
+  --crest: 72px;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--team-surface);
+  color: var(--team-body);
+  transition: background-color 240ms var(--ease), color 240ms var(--ease);
+}
+.demo-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  pointer-events: none;
+}
+
+/* The jersey: name on the body, stripes at the hem, crest sewn over both */
+.demo-banner {
+  display: grid;
+  grid-template: "crest name" minmax(84px, 1fr) "crest hem" 44px / var(--crest) minmax(0, 1fr);
+  column-gap: 16px;
+  padding-inline: 16px;
+  /* Air-knit mesh. Always the opposite of the lettering, so it can only add contrast */
+  background:
+    radial-gradient(circle, var(--team-mesh) 0.9px, transparent 1.4px) 0 0 / 6px 6px,
+    radial-gradient(circle, var(--team-mesh) 0.9px, transparent 1.4px) 3px 3px / 6px 6px;
+  background-color: var(--team-field);
+  color: var(--team-name);
+  transition: background-color 240ms var(--ease), color 240ms var(--ease);
+}
+.demo-banner .demo-crest { grid-area: crest; align-self: center; z-index: 1; width: var(--crest); }
+.demo-name {
+  grid-area: name;
+  z-index: 1;
+  align-self: center;
+  font-size: clamp(1.25rem, calc((100cqi - var(--crest) - 48px) / var(--name-width) / 0.68), 1.875rem);
+  font-weight: 600;
+  font-stretch: 118%;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.demo-stripes {
+  grid-area: 2 / 1 / 3 / 3;
+  align-self: start;
+  height: 28px;
+  margin-inline: -16px;
+  border-block: 4px solid var(--team-line);
+  background: var(--team-stripe);
+  background-clip: content-box;
+  padding-block: 4px;
+  transition: background-color 240ms var(--ease), border-color 240ms var(--ease);
+}
+
+.demo-strip { display: grid; gap: 12px; align-items: center; padding: 12px 16px; }
+.demo-strip p { font-weight: 500; text-wrap: balance; }
+.demo-strip p span { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--team-muted); }
+.demo-follow {
+  height: 44px;
+  min-width: 124px;
+  padding-inline: 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--team-button);
+  color: var(--team-button-text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--team-body) 12%, transparent);   /* a white team still gets a button edge */
+  font: 500 0.9375rem var(--font-sans);
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease);
+}
+.demo-follow:active { transform: scale(0.98); }
+.demo-follow:focus-visible { outline: 2px solid var(--team-body); outline-offset: 2px; border-radius: 10px; }
+
+.demo-readout { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 12px; font-size: 0.875rem; }
+.demo-readout output { font-weight: 500; font-variant-numeric: tabular-nums; }
+.demo-readout span { color: var(--text-2); }
+
+@container (min-width: 520px) {
+  .demo-controls { grid-template-columns: minmax(0, 1fr) auto; gap: 24px; }
+  .demo-header { --crest: 112px; }
+  .demo-banner { column-gap: 24px; padding-inline: 24px; grid-template-rows: minmax(104px, 1fr) 52px; }
+  .demo-stripes { margin-inline: -24px; height: 32px; }
+  .demo-strip { padding-inline: 24px; }
+  /* Bigger when the whole name fits on one line, otherwise sized for two */
+  .demo-name {
+    --room: calc((100cqi - var(--crest) - 72px) / 0.63);
+    font-size: max(1.5rem, min(3rem, var(--room) / var(--name-length)), min(2.5rem, var(--room) / var(--name-width)));
+  }
+}
+@container (min-width: 840px) {
+  .demo-panels { grid-template-columns: 1fr 1fr; }
+}
+
+@media (hover: hover) {
+  .demo-custom:hover { background: var(--raised); }
+  .demo-swatches [type="radio"]:not(:checked):hover::after { opacity: 0.35; }
+  .demo-follow:hover { background: var(--team-button-hover); }
+}
+
+/* ---------- Enter a result ---------- */
+
+.demo-league { display: grid; gap: 16px; }
+
+.demo-board {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 16px 12px;
+  border-radius: 8px;
+  background: var(--raised);
+}
+/* Same height in every state, so the table under it stays put on a phone */
+.demo-play, .demo-champion { min-height: 260px; }
+.demo-round { font-size: 0.875rem; color: var(--text-2); text-align: center; font-variant-numeric: tabular-nums; }
+
+.demo-versus {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  margin-block: 16px 24px;
+}
+.demo-side { display: grid; justify-items: center; gap: 12px; text-align: center; transition: opacity 150ms var(--ease); }
+.demo-side .demo-crest { width: 72px; }
+.demo-side p { min-height: 2.4em; font-weight: 600; font-stretch: 112%; line-height: 1.2; text-wrap: balance; }
+.demo-vs { color: var(--text-2); }
+
+.demo-scores { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.demo-scores button {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--text);
+  font: 400 0.8125rem/1.2 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease);
+}
+.demo-scores b { font-size: 1.25rem; font-weight: 600; font-stretch: 118%; line-height: 1.1; }
+.demo-scores span { color: var(--text-2); transition: color 150ms var(--ease); }
+.demo-scores button:active { transform: scale(0.98); }
+.demo-scores button:focus-visible { border-radius: 10px; }
+
+.demo-champion { display: grid; justify-items: center; align-content: center; text-align: center; }
+.demo-champion .demo-crest { width: 80px; }
+.demo-champion-name { margin-top: 16px; font-size: 1.375rem; font-weight: 600; font-stretch: 118%; line-height: 1.15; text-wrap: balance; }
+.demo-champion-line { margin-top: 4px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.demo-again {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  margin-top: 16px;
+  padding-inline: 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 500 1rem var(--font-sans);
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), transform 150ms var(--ease);
+}
+.demo-again svg { width: 20px; height: 20px; }
+.demo-again:active { transform: scale(0.98); }
+.demo-again:focus-visible { border-radius: 10px; }
+
+.demo-champion:not([hidden]) + .demo-status { opacity: 0; }   /* still read out, but the champion has the stage */
+.demo-status { display: grid; align-items: center; text-wrap: balance; min-height: 2.8em; margin-top: 12px; text-align: center; color: var(--text-2); }
+
+.demo-table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.demo-table caption { caption-side: bottom; text-wrap: balance; padding-top: 12px; font-size: 0.8125rem; text-align: left; color: var(--text-3); }
+.demo-table th, .demo-table td { padding: 0 4px; text-align: center; font-weight: 400; white-space: nowrap; }
+.demo-table thead th { height: 32px; font-size: 0.8125rem; color: var(--text-3); }
+.demo-table thead th:nth-child(2), .demo-table tbody th { text-align: left; }
+.demo-table thead span:first-child:not(:only-child) { display: none; }
+.demo-table tbody tr { position: relative; background: var(--card); }
+.demo-table tbody tr.demo-rising { z-index: 1; }
+.demo-table tbody :is(th, td) { height: 64px; border-top: 1px solid var(--hairline); }
+.demo-table tbody th { display: flex; align-items: center; gap: 12px; font-weight: 600; line-height: 1.2; white-space: normal; }
+.demo-table .demo-crest { display: none; width: 32px; }
+.demo-table .demo-crest-stitch { display: none; }
+.demo-table .demo-place { width: 24px; padding-left: 0; text-align: left; font-weight: 500; color: var(--text-3); }
+.demo-table .demo-points, .demo-table thead th:last-child { padding-right: 0; text-align: right; }
+.demo-table .demo-points { font-size: 1.625rem; font-weight: 600; font-stretch: 118%; }
+
+@container (min-width: 264px) {
+  .demo-board { padding: 16px; }
+  .demo-scores { gap: 8px; }
+  .demo-table .demo-crest { display: block; }
+  .demo-strip { grid-template-columns: minmax(0, 1fr) auto; }
+}
+@container (min-width: 520px) {
+  .demo-board { padding: 24px; }
+  .demo-side .demo-crest { width: 96px; }
+  .demo-side p { min-height: 0; }
+  .demo-table th, .demo-table td { padding-inline: 12px; }
+  .demo-table thead span:first-child:not(:only-child) { display: inline; }
+  .demo-table thead span:last-child:not(:only-child) { display: none; }
+  .demo-table tbody th { font-size: 1.0625rem; }
+  .demo-table .demo-crest { width: 40px; }
+  .demo-table .demo-place { width: 32px; }
+  .demo-table .demo-points { font-size: 2rem; }
+  .demo-table tbody :is(th, td) { height: 72px; }
+}
+@container (min-width: 840px) {
+  .demo-league { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; }
+}
+
+@media (hover: hover) {
+  .demo-scores button:hover { background: var(--accent); color: var(--on-accent); }
+  .demo-scores button:hover span { color: inherit; }
+  .demo-again:hover { background: var(--accent-hover); }
+  .demo-versus:not(.demo-fresh):has(~ .demo-scores [data-winner="home"]:hover) .demo-side:last-child,
+  .demo-versus:not(.demo-fresh):has(~ .demo-scores [data-winner="away"]:hover) .demo-side:first-child { opacity: 0.4; }
+}
+.demo-versus:not(.demo-fresh):has(~ .demo-scores [data-winner="home"]:focus-visible) .demo-side:last-child,
+.demo-versus:not(.demo-fresh):has(~ .demo-scores [data-winner="away"]:focus-visible) .demo-side:first-child { opacity: 0.4; }
